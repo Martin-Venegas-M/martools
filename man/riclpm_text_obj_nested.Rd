@@ -70,7 +70,7 @@ This function only supports basic RI-CLPM specifications without
 time-varying covariates or control variables.
 }
 \seealso{
-\code{\link[=estimate_riclpm]{estimate_riclpm()}} which uses this function internally to fit all
+\code{\link[=riclpm_estimate]{riclpm_estimate()}} which uses this function internally to fit all
 nested models in a single call.
 }
 \keyword{internal}

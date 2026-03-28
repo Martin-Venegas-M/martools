@@ -57,7 +57,7 @@
 #'   Each element can be passed directly to [lavaan::lavaan()] or combined
 #'   with other blocks using `paste()`.
 #'
-#' @seealso [estimate_riclpm()] which uses this function internally to fit all
+#' @seealso [riclpm_estimate()] which uses this function internally to fit all
 #'   nested models in a single call.
 #'
 #' @keywords internal
