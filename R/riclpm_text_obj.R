@@ -46,7 +46,7 @@
 #' @return A single character string containing the full lavaan model syntax.
 #'
 #' @examples
-#' model_syntax <- text_riclpm_v2(
+#' model_syntax <- riclpm_text_obj(
 #'   var_x = "stress",
 #'   var_y = "sleep",
 #'   waves = 1:4
@@ -55,7 +55,7 @@
 #' cat(model_syntax)
 #'
 #' # With time-invariant predictors and constrained parameters
-#' model_syntax <- text_riclpm_v2(
+#' model_syntax <- riclpm_text_obj(
 #'   var_x = "stress",
 #'   var_y = "sleep",
 #'   waves = 1:4,
@@ -65,11 +65,13 @@
 #'
 #' @export
 
-#(UPGRADE) Function for creating text object for lavaan ------------------------------------
-#* DOCUMENTATION: This is my last function to the date. It doesn't follows the nested strategy, but it allows time invariant controls
-#* and the posibility for time constrains.
-
-text_riclpm_v2 <- function(var_x, var_y, waves, inv_preds = NULL, constrain = FALSE) {
+riclpm_text_obj <- function(
+  var_x,
+  var_y,
+  waves,
+  inv_preds = NULL,
+  constrain = FALSE
+) {
   # Transform waves to character and format "01"
   waves_chr <- sprintf("%02d", waves)
 
@@ -94,16 +96,31 @@ text_riclpm_v2 <- function(var_x, var_y, waves, inv_preds = NULL, constrain = FA
   waves_ant <- waves[-length(waves)] # ? Return wave - 1 of the "waves_lag" vector
 
   # Create regression
-  if (constrain) { # ? If constrianing is requiered...
+  if (constrain) {
+    # ? If constrianing is requiered...
     coef_cx <- paste0(
-      "cx", waves_lag, " ~ ",
-      letters[1], "*cx", waves_ant, " + ",
-      letters[2], "*cy", waves_ant
+      "cx",
+      waves_lag,
+      " ~ ",
+      letters[1],
+      "*cx",
+      waves_ant,
+      " + ",
+      letters[2],
+      "*cy",
+      waves_ant
     )
     coef_cy <- paste0(
-      "cy", waves_lag, " ~ ",
-      letters[6], "*cx", waves_ant, " + ",
-      letters[7], "*cy", waves_ant
+      "cy",
+      waves_lag,
+      " ~ ",
+      letters[6],
+      "*cx",
+      waves_ant,
+      " + ",
+      letters[7],
+      "*cy",
+      waves_ant
     )
 
     if (!is.null(inv_preds)) {
@@ -112,16 +129,27 @@ text_riclpm_v2 <- function(var_x, var_y, waves, inv_preds = NULL, constrain = FA
         coef_cy <- paste0(coef_cy, " + ", letters[7 + i], "*", inv_preds[i])
       }
     }
-  } else { # ? At every other case...
+  } else {
+    # ? At every other case...
     coef_cx <- paste0(
-      "cx", waves_lag, " ~ ",
-      "cx", waves_ant, " + ",
-      "cy", waves_ant
+      "cx",
+      waves_lag,
+      " ~ ",
+      "cx",
+      waves_ant,
+      " + ",
+      "cy",
+      waves_ant
     )
     coef_cy <- paste0(
-      "cy", waves_lag, " ~ ",
-      "cx", waves_ant, " + ",
-      "cy", waves_ant
+      "cy",
+      waves_lag,
+      " ~ ",
+      "cx",
+      waves_ant,
+      " + ",
+      "cy",
+      waves_ant
     )
 
     if (!is.null(inv_preds)) {
@@ -149,10 +177,14 @@ text_riclpm_v2 <- function(var_x, var_y, waves, inv_preds = NULL, constrain = FA
 
   # Resultado
   model_lines <- c(
-    ri_x, ri_y,
-    cx, cy,
-    vx0, vy0,
-    coef_cx, coef_cy,
+    ri_x,
+    ri_y,
+    cx,
+    cy,
+    vx0,
+    vy0,
+    coef_cx,
+    coef_cy,
     covs,
     ri_covs
   )
