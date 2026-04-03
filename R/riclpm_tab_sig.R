@@ -8,6 +8,11 @@
 #'   Stored in the \code{varx} column.
 #' @param y Name of the dependent variable (outcome) as a character string.
 #'   Stored in the \code{vary} column.
+#' @param fit.measures Character vector of fit indices to extract via
+#'   \code{\link[lavaan]{fitMeasures}}. Defaults to \code{c("cfi", "rmsea")}.
+#' @param rsquare Logical. Whether to compute R-squared for observed variables.
+#'   Passed to \code{\link[lavaan]{parameterEstimates}}. Defaults to
+#'   \code{FALSE}.
 #'
 #' @return A \code{data.frame} of significant regression paths (p < 0.05),
 #'   sorted in ascending order by p-value, with the following columns:
@@ -39,13 +44,13 @@
 #'
 #' @export
 
-riclpm_tab_sig<- function(fit, x, y) {
-  parameters <- parameterEstimates(fit, standardized = TRUE) |>
+riclpm_tab_sig <- function(fit, x, y, fit.measures = c("cfi", "rmsea"), rsquare = FALSE) {
+  parameters <- parameterEstimates(fit, standardized = TRUE, rsquare = rsquare) |>
     filter(op == "~", pvalue < 0.05) |>
     select(lhs, op, rhs, est, se, z, pvalue, std.all) |>
     arrange(pvalue)
 
-  fitmeasures <- fitMeasures(fit)
+  fitmeasures <- fitMeasures(fit, fit.measures = fit.measures)
 
   parameters <- parameters |>
     mutate(
